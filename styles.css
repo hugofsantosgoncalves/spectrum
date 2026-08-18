@@ -1,0 +1,71 @@
+:root{--bg:#050608;--panel:#111318;--panel2:#181b21;--line:#2b3039;--fg:#f4f4f4;--muted:#9ba2ad;--accent:#e73535;--cyan:#35d8ff;--yellow:#ffe24b;--green:#56e46b;--blue:#4a62ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;min-height:100%;overscroll-behavior:none}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,select{font:inherit}.hidden{display:none!important}
+#app{max-width:920px;margin:0 auto;min-height:100vh;padding:12px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:7px 2px 13px}.brand{font-size:clamp(21px,5vw,34px);font-weight:900;letter-spacing:-1px}.subtitle{font-size:10px;color:var(--muted);letter-spacing:1.2px;margin-top:3px}.square,.primary,.machine-row button{border:1px solid var(--line);background:#1a1d23;color:white;border-radius:10px;min-height:44px;padding:0 14px;font-weight:800}.square{width:46px;padding:0;font-size:20px}.primary{background:#f0f0f0;color:#050608;border-color:#fff}.machine-card,.screen-card,.games-card,.controls-card,.legal-card{border:1px solid var(--line);background:var(--panel);border-radius:14px;margin-bottom:11px;overflow:hidden}.machine-card{padding:12px}.machine-row{display:flex;gap:10px;align-items:flex-end}.machine-row label{display:grid;gap:5px;flex:1;font-size:10px;color:var(--muted)}select{appearance:none;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:11px 12px;min-height:44px}.format-note{font-size:10px;color:var(--muted);margin-top:8px}
+.screen-card{background:#000;padding:7px}.screen-card #jsspeccy{display:flex;justify-content:center;align-items:center;overflow:hidden;min-height:360px;height:clamp(360px,58vw,680px);width:100%!important;image-rendering:pixelated}.screen-card #jsspeccy canvas{display:block!important;max-width:none!important;max-height:none!important;image-rendering:pixelated;image-rendering:crisp-edges}.engine-error{padding:30px 18px;text-align:center;display:grid;gap:9px;color:#fff}.engine-error span{font-size:12px;color:var(--muted)}
+.game-mode-bar{height:48px;padding:4px 6px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px;background:#0a0c10;border-bottom:1px solid #262b34}.game-mode-bar strong{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}.gamebar-actions{display:flex;gap:5px}.gamebar-btn{min-height:38px;border:1px solid #303642;border-radius:8px;background:#171a20;color:#fff;padding:0 10px;font-weight:900}
+.section-title{font-weight:900;font-size:12px;letter-spacing:1px;padding:12px 12px 7px}.game-tile{width:calc(100% - 18px);margin:0 9px 9px;border:1px solid var(--line);background:var(--panel2);color:white;border-radius:12px;padding:9px;display:grid;grid-template-columns:75px 1fr 18px;gap:10px;align-items:center;text-align:left}.game-art{height:66px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:2px solid #262dff;background:#000;box-shadow:inset 0 0 0 2px #0b0b55}.chaos-art span,.rebel-art span{font-size:17px;font-weight:900;color:white;text-shadow:2px 2px #3434ff}.rebel-art{border-color:#e73535}.rebel-art span{text-align:center;text-shadow:2px 2px #6b1616}.game-copy{display:grid;gap:3px}.game-copy strong{font-size:13px}.game-copy span{font-size:10px;color:#c9cdd4}.game-copy small{font-size:9px;color:var(--muted)}.library-hint{font-size:10px;line-height:1.5;color:var(--muted);padding:0 12px 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px;border-bottom:1px solid var(--line)}.tab{border:0;background:#15181e;color:var(--muted);min-height:40px;border-radius:8px;font-weight:800}.tab.active{background:#ececec;color:#08090b}.pane{display:none;padding:12px}.pane.active{display:block}.chaos-grid{max-width:360px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.chaos-grid button,.chaos-actions button,.keyboard button{border:1px solid #3b414c;background:#20242b;color:#fff;border-radius:9px;min-height:58px;font-weight:900;font-size:18px;touch-action:none;user-select:none}.chaos-grid button span,.chaos-actions button span{display:block;font-size:8px;color:#afb6c0;margin-top:3px}.chaos-grid .select{background:#373d47}.chaos-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:360px;margin:8px auto 0}.chaos-actions .end{background:#3a2020}.joy-wrap{display:flex;justify-content:center;align-items:center;gap:38px;min-height:210px}.dpad{position:relative;width:180px;height:180px}.dpad button,.fire{position:absolute;border:1px solid #3b414c;background:#20242b;color:#fff;font-weight:900;border-radius:14px;touch-action:none;user-select:none}.dpad button{width:58px;height:58px}.dpad .up{left:61px;top:0}.dpad .down{left:61px;bottom:0}.dpad .left{left:0;top:61px}.dpad .right{right:0;top:61px}.fire{position:static;width:100px;height:100px;border-radius:50%;background:#582020}.hint{font-size:10px;color:var(--muted);text-align:center}.keyboard{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.keyboard button{min-height:44px;font-size:12px;padding:0}.keyboard button.wide{grid-column:span 2}.legal-card{padding:12px;display:grid;gap:5px}.legal-card strong{font-size:11px}.legal-card span{font-size:9px;line-height:1.45;color:var(--muted)}footer{text-align:center;font-size:9px;color:#69717e;padding:8px 0 14px}
+.boot{position:fixed;z-index:999;inset:0;background:#050608;display:flex;align-items:center;justify-content:center;padding:24px}.bootbox{width:min(430px,100%);border:1px solid #313641;background:#101218;border-radius:16px;padding:25px;text-align:center}.rainbow{height:8px;border-radius:6px;background:linear-gradient(90deg,#e73535 0 20%,#ffe24b 20% 40%,#56e46b 40% 60%,#35d8ff 60% 80%,#4a62ff 80%)}.boot h1{margin:25px 0 2px;font-size:32px}.boot p{margin:0 0 22px;color:var(--muted);letter-spacing:3px}.boot button{width:100%;min-height:55px;border:0;border-radius:10px;font:inherit;font-weight:900;font-size:17px}.boot small{display:block;color:var(--muted);font-size:9px;margin-top:12px}
+.toolbar-card{border:1px solid var(--line);background:var(--panel);border-radius:14px;margin-bottom:11px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.toolbar-card button,.engine-error button{border:1px solid var(--line);background:#1a1d23;color:#fff;border-radius:9px;min-height:42px;font-weight:800}.engine-error button{margin:5px auto 0;padding:0 16px}.status{border-top:1px solid #1d2128;padding:7px 10px;color:#7ee787;font-size:9px;letter-spacing:.5px;text-align:center}.status.bad{color:#ff7777}.pressed{transform:scale(.95);filter:brightness(1.35)}
+
+/* Modo de jogo: ocupa todo o viewport e esconde a biblioteca. */
+body.game-mode{overflow:hidden;padding:0;background:#000}
+body.game-mode #app{max-width:none;width:100%;height:100dvh;min-height:100dvh;padding:0;margin:0}
+body.game-mode main{height:100dvh;margin:0}
+body.game-mode .topbar,body.game-mode .machine-card,body.game-mode .toolbar-card,body.game-mode .games-card,body.game-mode .legal-card,body.game-mode footer{display:none!important}
+body.game-mode .screen-card{position:fixed;z-index:900;left:0;right:0;top:0;bottom:38dvh;margin:0;border:0;border-radius:0;padding:0;display:grid;grid-template-rows:48px 1fr auto;background:#000}
+body.game-mode .screen-card #jsspeccy{width:100%!important;height:100%!important;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body.game-mode .screen-card #jsspeccy canvas{display:block!important;max-width:none!important;max-height:none!important;image-rendering:pixelated;image-rendering:crisp-edges}
+body.game-mode .controls-card{position:fixed;z-index:901;left:0;right:0;bottom:0;height:38dvh;margin:0;border:0;border-top:1px solid #2b3039;border-radius:0;background:#0d0f13;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
+body.game-mode .status{padding:4px 8px;font-size:8px}
+body.game-mode .pane{padding:7px}
+body.game-mode .chaos-grid{max-width:330px;gap:5px}
+body.game-mode .chaos-grid button,body.game-mode .chaos-actions button{min-height:42px;font-size:14px}
+body.game-mode .chaos-actions{max-width:330px;gap:5px;margin-top:5px}
+body.game-mode .tabs{padding:5px}.game-mode .tab{min-height:34px;font-size:11px}
+body.game-mode .keyboard{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}.game-mode .keyboard button{min-height:34px;font-size:10px}
+
+@media(max-width:600px){#app{padding:7px}.machine-row{align-items:stretch;display:grid;grid-template-columns:1fr 1fr}.screen-card #jsspeccy{min-height:220px}.joy-wrap{gap:18px}.dpad{transform:scale(.9)}.fire{width:86px;height:86px}.keyboard{grid-template-columns:repeat(5,1fr)}.keyboard button.wide{grid-column:span 1}.toolbar-card{grid-template-columns:repeat(2,1fr)}.toolbar-card button{min-height:44px}}
+
+/* Em landscape, o Spectrum usa a maior área possível e os controlos ficam ao lado. */
+@media(orientation:landscape){
+  body.game-mode .screen-card{right:34vw;bottom:0}
+  body.game-mode .controls-card{left:66vw;top:0;right:0;bottom:0;width:34vw;height:100dvh;border-top:0;border-left:1px solid #2b3039}
+  body.game-mode .screen-card #jsspeccy{height:100%;width:100%;min-height:0}
+  body.game-mode .chaos-grid button,body.game-mode .chaos-actions button{min-height:40px}
+  body.game-mode .keyboard{grid-template-columns:repeat(5,1fr)}
+  body.game-mode .keyboard button{min-height:34px}
+  body.game-mode .joy-wrap{min-height:170px;gap:10px;transform:scale(.86)}
+}
+@media(orientation:landscape) and (min-width:1100px){
+  body.game-mode .screen-card{right:24vw}
+  body.game-mode .controls-card{left:76vw;width:24vw}
+}
+@media(max-width:600px) and (orientation:portrait){
+  body.game-mode .screen-card{bottom:42dvh}
+  body.game-mode .controls-card{height:42dvh}
+}
+@media(display-mode:standalone),(display-mode:fullscreen){.topbar{padding-top:4px}body{background:#000}}
+
+/* v5.5 — escolha explícita do número de feiticeiros no Chaos */
+.wizard-picker{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.84);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
+.wizard-picker.hidden{display:none!important}.wizard-picker-box{width:min(560px,100%);border:1px solid #343a45;background:#0d1015;border-radius:16px;padding:18px;box-shadow:0 22px 70px rgba(0,0,0,.65);text-align:center}.wizard-picker-box h2{font-size:22px;letter-spacing:1px;margin:14px 0 8px}.wizard-picker-box p{margin:0 auto 16px;max-width:480px;color:#aeb6c2;font-size:12px;line-height:1.55}.wizard-count-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.wizard-count-grid button{min-height:62px;border:1px solid #3b414c;border-radius:10px;background:#20242b;color:#fff;font-size:23px;font-weight:900;touch-action:manipulation}.wizard-count-grid button:active{transform:scale(.96);background:#ececec;color:#08090b}.wizard-cancel{margin-top:12px;min-height:44px;width:100%;border:1px solid #343a45;border-radius:10px;background:#15181e;color:#c8ced8;font-weight:800}body.picker-open{overflow:hidden}@media(max-width:600px){.wizard-count-grid{grid-template-columns:repeat(4,1fr)}.wizard-count-grid button{min-height:56px}.wizard-picker-box{padding:14px}.wizard-picker-box h2{font-size:18px}}
+
+/* v5.6 — JSSpeccy escreve uma largura inline no contentor; esta regra e o
+   auto-fit em app.js anulam esse limite e ampliam o framebuffer mantendo proporção. */
+#jsspeccy{width:100%!important;max-width:none!important}
+#jsspeccy>div{max-width:none!important;max-height:none!important}
+#jsspeccy canvas{image-rendering:pixelated!important;image-rendering:crisp-edges!important}
+
+/* v5.6b — o palco interno é centrado e escalado por JS; não limitar o canvas. */
+body.game-mode #jsspeccy{position:relative!important;overflow:hidden!important}
+body.game-mode #jsspeccy>div{max-width:none!important;max-height:none!important}
+
+
+/* v5.8 — biblioteca pessoal persistente */
+.machine-actions{display:flex;gap:7px;align-items:stretch}.machine-actions button{min-width:138px}
+.saved-library-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:15px 2px 8px;padding-top:13px;border-top:1px solid #252a32}.saved-library-head .section-title{margin:0}.saved-library-head small{display:block;margin-top:4px;color:var(--muted);font-size:9px}.game-search{width:min(290px,45%);min-height:38px;border:1px solid #343a45;border-radius:9px;background:#0d0f13;color:#fff;padding:0 11px;font:inherit;font-size:11px;outline:none}.game-search:focus{border-color:#687180}.user-games{display:grid;gap:8px}.saved-game-tile{display:grid;grid-template-columns:1fr auto;gap:7px;border:1px solid #2b3039;border-radius:11px;background:#15181e;overflow:hidden}.saved-game-main{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#fff;text-align:left;padding:9px;min-width:0}.saved-game-main b{font-size:18px}.saved-art{width:68px;height:58px;border:2px solid #2d83ff;border-radius:7px;background:#050608;display:flex;align-items:center;justify-content:center}.saved-art span{font-size:13px;font-weight:900;letter-spacing:1px}.saved-game-actions{display:flex;flex-direction:column;gap:5px;padding:7px 7px 7px 0;justify-content:center}.mini-action{width:46px;min-height:30px;border:1px solid #3a404b;border-radius:7px;background:#22262d;color:#fff;font:inherit;font-size:9px;font-weight:900}.mini-action.danger{background:#321c1c;color:#ffb3b3}.library-empty,.search-empty{border:1px dashed #343a45;border-radius:10px;padding:15px;color:#929aa7;font-size:10px;line-height:1.5;text-align:center}.search-empty{margin-top:2px}.hidden{display:none!important}
+@media(max-width:700px){.machine-row{grid-template-columns:1fr}.machine-actions{display:grid;grid-template-columns:1fr 1fr}.machine-actions button{min-width:0}.saved-library-head{align-items:stretch;flex-direction:column}.game-search{width:100%}.saved-game-main{grid-template-columns:58px 1fr auto;padding:7px}.saved-art{width:54px;height:52px}.saved-game-actions{padding-right:5px}}

@@ -1,0 +1,9 @@
+ZX SPECTRUM EMULATOR v5.8 — PERSONAL LIBRARY
+
+1. Descompacta este ZIP.
+2. No repositório spectrum, substitui os ficheiros pelos desta pasta.
+3. Faz Commit changes.
+4. Espera o GitHub Pages ficar verde.
+5. Testa: https://hugofsantosgoncalves.github.io/spectrum/?v=58
+
+Depois, na aplicação, usa + ADICIONAR JOGOS. Não precisas de voltar ao GitHub para adicionar jogos à biblioteca.

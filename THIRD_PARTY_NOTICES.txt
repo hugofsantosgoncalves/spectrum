@@ -1,0 +1,10 @@
+ZX Spectrum Emulator v5.8 uses JSSpeccy 2 by Matt Westcott.
+JSSpeccy is free software licensed under the GNU General Public License v3 or later.
+Official project: https://github.com/gasman/jsspeccy2
+Official emulator: https://jsspeccy.zxdemo.org/v2/
+
+Chaos shortcut:
+The application retrieves the Chaos snapshot from the public lewster32/chaos-disassembly repository through jsDelivr/GitHub at runtime.
+
+Rebelstar — 1 Player:
+Author: Julian Gollop (1986). Historical distribution notice states that the game may be duplicated and distributed for use in Spectrum emulators, provided Julian Gollop's authorship is retained and the code is not altered. The application retrieves the preserved Z80 snapshot from the Internet Archive at runtime and caches it locally after a successful first load.

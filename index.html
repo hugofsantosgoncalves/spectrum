@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ZX Spectrum">
+  <link rel="manifest" href="manifest.webmanifest?v=58">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <title>ZX Spectrum Emulator</title>
+  <link rel="stylesheet" href="styles.css?v=58">
+  <script src="https://jsspeccy.zxdemo.org/v2/jdataview.js"></script>
+  <script src="https://jsspeccy.zxdemo.org/v2/jsspeccy-core.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brandblock">
+        <div class="brand">ZX SPECTRUM</div>
+        <div class="subtitle">48K • 128K • iPHONE • BIBLIOTECA PESSOAL</div>
+      </div>
+      <button id="fullscreenBtn" class="square" aria-label="Ecrã inteiro">⛶</button>
+    </header>
+
+    <main>
+      <section class="machine-card">
+        <div class="machine-row">
+          <label>MODELO
+            <select id="machineSelect">
+              <option value="48" selected>Spectrum 48K</option>
+              <option value="128">Spectrum 128K</option>
+            </select>
+          </label>
+          <div class="machine-actions">
+            <button id="importBtn" class="primary">＋ ADICIONAR JOGOS</button>
+            <button id="openBtn">ABRIR 1×</button>
+          </div>
+          <input id="fileInput" type="file" accept=".tap,.tzx,.sna,.z80,application/octet-stream" hidden>
+          <input id="libraryInput" type="file" accept=".tap,.tzx,.sna,.z80,application/octet-stream" multiple hidden>
+        </div>
+        <div class="format-note">TAP • TZX • SNA • Z80 &nbsp; | &nbsp; ficheiros locais do iPhone/PC</div>
+      </section>
+
+      <section class="toolbar-card">
+        <button id="runBtn">▶ EXECUTAR</button>
+        <button id="pauseBtn">Ⅱ PAUSA</button>
+        <button id="resetBtn">↻ RESET</button>
+        <button id="audioBtn">🔊 SOM</button>
+      </section>
+
+      <section class="screen-card" id="screenCard">
+        <div id="gameModeBar" class="game-mode-bar hidden">
+          <button id="menuBtn" class="gamebar-btn">✕ MENU</button>
+          <strong id="gameModeTitle">ZX SPECTRUM</strong>
+          <div class="gamebar-actions">
+            <button id="gameAudioBtn" class="gamebar-btn">🔊</button>
+            <button id="gameFullscreenBtn" class="gamebar-btn">⛶</button>
+          </div>
+        </div>
+        <div id="jsspeccy"></div>
+        <div id="engineError" class="engine-error hidden">
+          <strong>O motor do emulador não carregou.</strong>
+          <span id="engineErrorText">Liga a Internet e toca em TENTAR NOVAMENTE.</span>
+          <button id="retryBtn">TENTAR NOVAMENTE</button>
+        </div>
+        <div id="status" class="status">PRONTO PARA INICIAR</div>
+      </section>
+
+      <section class="games-card">
+        <div class="section-title">JOGOS ZX SPECTRUM</div>
+        <button id="chaosBtn" class="game-tile">
+          <div class="game-art chaos-art"><span>CHAOS</span></div>
+          <div class="game-copy">
+            <strong>Chaos: The Battle of Wizards</strong>
+            <span>Julian Gollop • 1985 • Spectrum 48K</span>
+            <small>Carregamento automático por uma fonte compatível com CORS; fica em cache depois da primeira abertura.</small>
+          </div>
+          <b>▶</b>
+        </button>
+        <button id="rebelstarBtn" class="game-tile">
+          <div class="game-art rebel-art"><span>REBEL<br>STAR</span></div>
+          <div class="game-copy">
+            <strong>Rebelstar — 1 Player</strong>
+            <span>Julian Gollop • 1986 • Spectrum 48K</span>
+            <small>Carregamento automático da versão original de 1 jogador; fica em cache depois da primeira abertura.</small>
+          </div>
+          <b>▶</b>
+        </button>
+        <div class="saved-library-head">
+          <div>
+            <div class="section-title">A MINHA BIBLIOTECA</div>
+            <small>Jogos adicionados ficam guardados neste dispositivo.</small>
+          </div>
+          <input id="gameSearch" class="game-search" type="search" placeholder="Pesquisar jogos…" autocomplete="off">
+        </div>
+        <div id="userGames" class="user-games"></div>
+        <div id="emptyLibrary" class="library-empty">Ainda não adicionaste jogos. Toca em <strong>＋ ADICIONAR JOGOS</strong> e escolhe vários ficheiros de uma vez.</div>
+        <div class="library-hint">Formatos suportados: <strong>TAP, TZX, SNA e Z80</strong>. A opção <strong>ABRIR 1×</strong> executa um ficheiro sem o guardar na biblioteca.</div>
+      </section>
+
+      <section class="controls-card" id="controlsCard">
+        <div class="tabs">
+          <button class="tab active" data-target="gameControls">CHAOS</button>
+          <button class="tab" data-target="joyControls">CURSOR</button>
+          <button class="tab" data-target="keyboardControls">TECLADO</button>
+        </div>
+
+        <div id="gameControls" class="pane active">
+          <div class="chaos-grid">
+            <button data-key="q">Q<span>↖</span></button>
+            <button data-key="w">W<span>↑</span></button>
+            <button data-key="e">E<span>↗</span></button>
+            <button data-key="a">A<span>←</span></button>
+            <button data-key="s" class="select">S<span>SELECT</span></button>
+            <button data-key="d">D<span>→</span></button>
+            <button data-key="z">Z<span>↙</span></button>
+            <button data-key="x">X<span>↓</span></button>
+            <button data-key="c">C<span>↘</span></button>
+          </div>
+          <div class="chaos-actions">
+            <button data-key="i">I<span>INFO</span></button>
+            <button data-key="k">K<span>CANCEL</span></button>
+            <button data-key="0" class="end">0<span>END TURN</span></button>
+          </div>
+        </div>
+
+        <div id="joyControls" class="pane">
+          <div class="joy-wrap">
+            <div class="dpad">
+              <button class="up" data-key="ArrowUp">▲</button>
+              <button class="left" data-key="ArrowLeft">◀</button>
+              <button class="down" data-key="ArrowDown">▼</button>
+              <button class="right" data-key="ArrowRight">▶</button>
+            </div>
+            <button class="fire" data-key="Control">FIRE</button>
+          </div>
+          <div class="hint">Este painel envia as teclas de cursor. Muitos jogos Spectrum permitem redefinir as teclas.</div>
+        </div>
+
+        <div id="keyboardControls" class="pane">
+          <div id="keyboard" class="keyboard"></div>
+        </div>
+      </section>
+
+      <section class="legal-card">
+        <strong>Emulador ZX Spectrum.</strong>
+        <span>Motor JSSpeccy 2 (GPLv3). Para outros títulos, abre os teus próprios ficheiros Spectrum compatíveis.</span>
+      </section>
+    </main>
+
+    <footer>ZX SPECTRUM EMULATOR v5.8 • PERSONAL LIBRARY • JSSpeccy 2</footer>
+  </div>
+
+  <div id="wizardPicker" class="wizard-picker hidden" role="dialog" aria-modal="true" aria-labelledby="wizardPickerTitle">
+    <div class="wizard-picker-box">
+      <div class="rainbow"></div>
+      <h2 id="wizardPickerTitle">QUANTOS FEITICEIROS?</h2>
+      <p>O Chaos original permite escolher de 2 a 8. Depois podes configurar cada feiticeiro como humano ou computador, além do nome, cor e personagem.</p>
+      <div class="wizard-count-grid">
+        <button data-wizards="2">2</button>
+        <button data-wizards="3">3</button>
+        <button data-wizards="4">4</button>
+        <button data-wizards="5">5</button>
+        <button data-wizards="6">6</button>
+        <button data-wizards="7">7</button>
+        <button data-wizards="8">8</button>
+      </div>
+      <button id="wizardCancel" class="wizard-cancel">CANCELAR</button>
+    </div>
+  </div>
+
+  <div id="boot" class="boot">
+    <div class="bootbox">
+      <div class="rainbow"></div>
+      <h1>ZX SPECTRUM</h1>
+      <p>EMULATOR</p>
+      <button id="startBtn">▶ START</button>
+      <small>Adiciona os teus jogos uma vez e volta a abri-los diretamente da biblioteca.</small>
+    </div>
+  </div>
+
+  <script src="app.js?v=58"></script>
+</body>
+</html>
